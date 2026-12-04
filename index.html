@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>VM1 Mini — Minecraft сервер</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b1020;--card:rgba(20,28,52,.78);--line:rgba(255,255,255,.13);--tx:#eaf0ff;--mut:#9fb0d6;--ac:#5dff8f;--ac2:#35d0ff;--bad:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.55 Rubik,system-ui,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#1d3b6e66,transparent),radial-gradient(800px 500px at 100% 20%,#4a1d6e55,transparent),radial-gradient(700px 400px at 50% 110%,#1d6e3a55,transparent),var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 48px)}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 4vw;background:#0b1020d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:15px 'Press Start 2P',monospace;color:var(--ac);cursor:pointer;text-shadow:0 0 18px #5dff8f88}
+.top nav{display:flex;gap:4px;margin:0 auto}
+.top nav a,.tabs a{padding:8px 14px;border-radius:8px;cursor:pointer;color:var(--mut);font-weight:500}
+.top nav a:hover,.tabs a:hover{color:var(--tx);background:#ffffff10}.top nav a.on,.tabs a.on{color:#06210f;background:var(--ac)}
+.r{display:flex;align-items:center;gap:12px}
+.ip{font:500 14px Rubik;color:var(--ac2);background:#35d0ff14;border:2px solid var(--ac2);border-radius:8px;padding:7px 12px;cursor:pointer}
+.ip:hover{background:#35d0ff30}
+.me{position:relative;cursor:pointer;display:flex}.me i{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;border-radius:10px;font:700 11px/1 Rubik;padding:3px 6px;font-style:normal}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06210f;font-weight:700;object-fit:cover}
+main{max-width:1100px;margin:0 auto;padding:36px 4vw 80px}
+.hero{text-align:center;padding:70px 0 50px}.kick{color:var(--ac2);letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+h1{font:clamp(22px,5.4vw,50px)/1.3 'Press Start 2P',monospace;margin:14px 0;text-shadow:0 4px 0 #0008,0 0 30px #5dff8f55}
+.t{font-size:clamp(18px,3.5vw,28px)}h2{font:18px 'Press Start 2P',monospace;margin:34px 0 18px;color:var(--ac)}
+.sub{color:var(--mut);max-width:620px;margin:0 auto 26px;font-size:18px}
+.btn{display:inline-block;border:0;border-bottom:4px solid #1f9a4d;border-radius:8px;background:var(--ac);color:#06210f;font:700 15px Rubik;padding:11px 22px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.g{background:transparent;color:var(--tx);border:2px solid var(--line);border-bottom-width:2px}.btn.bad{background:var(--bad);border-bottom-color:#a33}.btn.sm{padding:7px 14px;font-size:13px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;backdrop-filter:blur(6px)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feat div{padding:14px;border-radius:10px;background:#ffffff0a;border:1px solid var(--line)}.feat b{display:block;color:var(--ac2)}
+.cr{display:flex;gap:16px;align-items:center}.cr .av{width:64px;height:64px;font-size:28px}.cr b{font-size:20px}.cr small{color:var(--mut);display:block;margin-bottom:8px}
+.item{cursor:pointer;transition:.2s;text-align:center}.item:hover{transform:translateY(-6px);border-color:var(--ac)}
+.ico{height:120px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:14px;box-shadow:inset 0 0 0 4px #0003}
+.ico{overflow:hidden}.ico img{width:100%;height:100%;object-fit:cover}.price{font:700 22px Rubik;color:var(--ac);margin:6px 0}.mut{color:var(--mut)}
+.ov{position:fixed;inset:0;z-index:50;background:#000a;display:flex;align-items:center;justify-content:center;padding:18px}
+.mod{max-width:480px;width:100%;max-height:90vh;overflow:auto;background:#121a33;border:1px solid var(--line);border-radius:16px;padding:26px}
+.news{border-left:5px solid var(--ac);margin-bottom:16px}.bd{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--ac);color:#06210f}
+.bd.u{background:var(--ac2)}.bd.e{background:#ffb84d}.news h3{margin:10px 0 6px}
+label{display:block;margin:14px 0 6px;font-weight:500}
+input,select,textarea{width:100%;background:#0a1122;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac2)}textarea{min-height:90px;resize:vertical}
+.rad{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rad label{margin:0;padding:12px;border:2px solid var(--line);border-radius:10px;cursor:pointer;display:flex;gap:8px;align-items:center}.rad input{width:auto}
+.rad label:has(input:checked){border-color:var(--ac);background:#5dff8f18}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.err{color:var(--bad);margin-top:10px}.ok{color:var(--ac)}.st{font-weight:700}.st.no{color:var(--bad)}.st.ok{color:var(--ac)}.st.new{color:#ffb84d}
+.adm{color:#fff;background:#e23d3d;border-radius:5px;font-size:12px;padding:2px 7px;margin-right:6px;vertical-align:middle}
+.pf{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.pf .av{width:110px;height:110px;font-size:48px;border-radius:14px}
+ol{padding-left:20px}ol li{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);opacity:0;transition:.3s;background:#121a33;border:2px solid var(--ac);border-radius:10px;padding:12px 20px;z-index:99;pointer-events:none;max-width:90vw}
+#toast.s{opacity:1;transform:translateX(-50%)}
+@media(max-width:760px){.top nav{order:3;width:100%;overflow-x:auto;margin:0}.top .r{margin-left:auto}.logo{font-size:12px}.ip{font-size:12px}}
+</style></head><body>
+<canvas id="bg"></canvas><header class="top" id="nav"></header><main id="app"></main><div id="toast"></div>
+<script>
+let IP,DON;const ADM=['hafaha60','misterraul'],CF0={name:'VM1 Mini',kick:'Minecraft сервер',title:'Добро пожаловать',sub:'VM1 Mini — уютный выживальный сервер с дружным комьюнити, ивентами и честным донатом.',about:'VM1 Mini — небольшой приватный сервер, где каждый игрок на виду. Мы строим, исследуем, устраиваем конкурсы и вместе проходим эндер-дракона. Попасть к нам можно по заявке — это защищает от гриферов и делает атмосферу дружелюбной.',ip:'VM1-MINI.aternos.me:40656',don:'https://donationalerts.com/r/misterraul',c1n:'MisterRaul',c1l:'https://www.youtube.com/@MisterRaul',c2n:'hafaha',c2l:'https://www.youtube.com/@hafaha-uf',adm:[]};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const d0=Date.now();
+let D=L('vm1',null)||{users:[],apps:[],news:[
+{id:3,t:'e',ti:'Ивент: Битва строителей',tx:'В эту субботу проходит конкурс построек на тему «Средневековый замок». Победитель получит донат «Алмаз» бесплатно!',ts:d0},
+{id:2,t:'u',ti:'Обновление 1.1',tx:'Добавили магазин доната, новый спавн и защиту приватов. Исправлены лаги в Нижнем мире.',ts:d0-864e5*5},
+{id:1,t:'n',ti:'Сервер VM1 Mini открыт!',tx:'Мы запустили сервер и открыли приём заявок. Подавайте заявку и присоединяйтесь к команде игроков.',ts:d0-864e5*14}],
+shop:[
+{id:1,n:'Булыжник',p:25,i:'🧱',c:'#6b7280,#9ca3af',s:'Стартовый донат для новичка',f:'Префикс [Булыжник] в чате и табе.\nДоступ к 1 дополнительному привату.\nЦветной ник в чате.\nОтличный способ поддержать сервер!'},
+{id:2,n:'Камень',p:50,i:'🪨',c:'#4b5563,#78808c',s:'Префикс и новые возможности',f:'Всё из доната «Булыжник».\nПрефикс [Камень].\nКоманда /hat — надеть любой блок на голову.\n3 дополнительных привата.'},
+{id:3,n:'Алмаз',p:75,i:'💎',c:'#0891b2,#67e8f9',s:'Для настоящих ценителей',f:'Всё из доната «Камень».\nПрефикс [Алмаз] с градиентом.\nКоманда /craft — верстак где угодно.\nУникальные частицы за спиной.'},
+{id:4,n:'Обсидиан',p:90,i:'🟣',c:'#3b0764,#7e22ce',s:'Тёмная мощь и редкие плюшки',f:'Всё из доната «Алмаз».\nПрефикс [Обсидиан].\nКоманда /enderchest — открыть эндер-сундук.\nПриоритетный вход на сервер.'},
+{id:5,n:'Бедрок',p:125,i:'⬛',c:'#18181b,#52525b',s:'Максимальный донат сервера',f:'Все возможности предыдущих донатов.\nПрефикс [Бедрок] — самый редкий на сервере.\nКоманда /fly в зоне спавна.\nЛичная роль в нашем Discord и благодарность на сайте.'}]};
+const save=()=>W('vm1',D);function fx(){D.cfg=Object.assign({},CF0,D.cfg||{});IP=D.cfg.ip;DON=D.cfg.don;document.title=D.cfg.name+' — Minecraft сервер'}fx();
+const ic=s=>`<div class="ico" style="background:linear-gradient(135deg,${esc(s.c)})">${s.im?`<img src="${esc(s.im)}">`:esc(s.i)}</div>`;let me=L('vm1s',null),R='home',AT='apps',last=0;
+const cu=()=>D.users.find(u=>u.email===me),isA=u=>!!u&&(ADM.includes(u.nick.toLowerCase())||(D.cfg.adm||[]).includes(u.nick.toLowerCase()));
+const pf=u=>(isA(u)?'<b class="adm">Админ</b>':'')+esc(u.nick);
+const av=(u,s)=>u.av?`<img class="av" src="${esc(u.av)}" style="width:${s}px;height:${s}px">`:`<span class="av" style="width:${s}px;height:${s}px;font-size:${s*.5}px">${esc(u.nick[0]).toUpperCase()}</span>`;
+const dt=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(toast.h);toast.h=setTimeout(()=>e.className='',3200)}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[660,880,1320].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(a.destination);o.start(a.currentTime+i*.13);o.stop(a.currentTime+i*.13+.1)})}catch(e){}}
+function cp(){const done=()=>toast('Айпи скопирован: '+IP);try{navigator.clipboard.writeText(IP).then(done,fb)}catch(e){fb()}function fb(){const t=document.createElement('textarea');t.value=IP;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}}
+const go=k=>{R=k;render();scrollTo(0,0)};
+const unread=u=>u?(u.notes||[]).filter(n=>!n.r).length:0;
+function nav(){const u=cu(),a=isA(u),n=unread(u);last=n;
+$('#nav').innerHTML=`<a class="logo" onclick="go('home')">${esc(D.cfg.name)}</a><nav>${[['home','Главная'],['shop','Магазин'],['news','Новости'],['apply','Заявка']].concat(a?[['admin','Админка']]:[]).map(([k,t])=>`<a class="${R==k?'on':''}" onclick="go('${k}')">${t}</a>`).join('')}</nav><div class="r"><button class="ip" onclick="cp()" title="Нажми, чтобы скопировать">${IP} ⧉</button>${u?`<a class="me" onclick="go('profile')">${av(u,36)}${n?`<i>${n}</i>`:''}</a>`:`<button class="btn sm" onclick="go('auth')">Войти</button>`}</div>`}
+const need=()=>`<div class="card"><h2>Нужен вход</h2><p class="mut">Войди или зарегистрируйся, чтобы продолжить.</p><button class="btn" onclick="go('auth')">Войти / Регистрация</button></div>`;
+const P={
+home:()=>`<section class="hero"><p class="kick">${esc(D.cfg.kick)}</p><h1>${esc(D.cfg.title)}</h1><p class="sub">${esc(D.cfg.sub)}</p><div class="cta"><button class="btn" onclick="go('apply')">Подать заявку</button><button class="btn g" onclick="cp()">Скопировать айпи</button></div></section>
+<div class="card"><h2 style="margin-top:0">О сервере</h2><p style="white-space:pre-wrap">${esc(D.cfg.about)}</p><div class="grid feat g2"><div><b>⛏ Выживание</b>Ванильный геймплей с приватами и мирной атмосферой.</div><div><b>🎉 Ивенты</b>Конкурсы построек, гонки и призы от создателей.</div><div><b>📱 Java и Bedrock</b>Играть можно с ПК и с телефона.</div></div></div>
+<h2>Создатели</h2><div class="grid g2">${[[D.cfg.c1n,D.cfg.c1l],[D.cfg.c2n,D.cfg.c2l]].map(([n,l])=>`<div class="card cr"><span class="av">${esc(n[0])}</span><div><b>${esc(n)}</b><small>Создатель сервера</small><a class="btn sm" href="${esc(l)}" target="_blank" rel="noopener">▶ YouTube канал</a></div></div>`).join('')}</div>`,
+shop:()=>`<h1 class="t">Магазин донатов</h1><p class="mut">Нажми на донат, чтобы увидеть полное описание.</p><div class="grid">${D.shop.map(s=>`<div class="card item" onclick="om(${s.id})">${ic(s)}<h3 style="margin:0">${esc(s.n)}</h3><div class="price">${s.p} ₽</div><p class="mut" style="margin:0 0 12px">${esc(s.s)}</p><button class="btn sm g">Подробнее</button></div>`).join('')}</div>
+<div class="card" style="margin-top:28px"><h2 style="margin-top:0">Как задонатить</h2><ol><li>Выбери донат и нажми «Купить» — откроется страница DonationAlerts.</li><li>Введи сумму, равную цене доната.</li><li>В имени или сообщении обязательно напиши свой ник из Minecraft.</li><li>Оплати удобным способом.</li><li>Админ выдаст донат на сервере в ближайшее время.</li></ol></div>`,
+news:()=>{const a=isA(cu()),T={n:'Новость',u:'Обновление',e:'Ивент'};return`<h1 class="t">Новости и обновления</h1>${D.news.slice().sort((x,y)=>y.ts-x.ts).map(n=>`<div class="card news" style="border-left-color:${n.t=='e'?'#ffb84d':n.t=='u'?'#35d0ff':'#5dff8f'}"><span class="bd ${n.t}">${T[n.t]}</span> <span class="mut">${dt(n.ts)}</span><h3>${esc(n.ti)}</h3><div style="white-space:pre-wrap">${esc(n.tx)}</div>${a?`<div class="row"><button class="btn bad sm" onclick="dn(${n.id})">Удалить</button></div>`:''}</div>`).join('')}`},
+auth:()=>`<div class="card" style="max-width:440px;margin:30px auto"><h2 style="margin-top:0">${AM?'Регистрация':'Вход'}</h2><label>Gmail / почта</label><input id="em" type="email" placeholder="name@gmail.com">${AM?'<label>Ник на сайте</label><input id="nk" placeholder="3–16 символов: буквы, цифры, _">':''}<label>Пароль</label><input id="pw" type="password" placeholder="минимум 6 символов"><div class="err" id="err"></div><div class="row"><button class="btn" onclick="${AM?'reg()':'login()'}">${AM?'Создать аккаунт':'Войти'}</button><button class="btn g" onclick="AM=!AM;render()">${AM?'Уже есть аккаунт':'Регистрация'}</button></div></div>`,
+profile:()=>{const u=cu();if(!u)return need();const ns=(u.notes||[]).slice().reverse(),my=D.apps.filter(a=>a.email==u.email).reverse(),S={new:'На рассмотрении',ok:'Принята',no:'Отклонена'};
+const h=`<h1 class="t">Профиль</h1><div class="card pf">${av(u,110)}<div><h2 style="margin:0 0 8px;font-size:20px;color:var(--tx)">${pf(u)}</h2><div class="mut">${esc(u.email)}</div><div class="mut">Регистрация: ${dt(u.ts)}</div><div class="mut">Роль: ${isA(u)?'Администратор':'Игрок'}</div></div></div>
+<div class="grid g2" style="margin-top:18px"><div class="card"><h3 style="margin-top:0">Сменить ник</h3><input id="nn" value="${esc(u.nick)}"><div class="err" id="err"></div><div class="row"><button class="btn sm" onclick="chNick()">Сохранить</button></div></div>
+<div class="card"><h3 style="margin-top:0">Аватарка</h3><input id="af" type="file" accept="image/*" onchange="upAv(this)"><div class="row">${u.av?'<button class="btn g sm" onclick="rmAv()">Убрать аву</button>':''}</div></div></div>
+<h2>Сообщения</h2>${ns.length?ns.map(n=>`<div class="card" style="margin-bottom:10px"><span class="mut">${dt(n.ts)}</span><div style="white-space:pre-wrap">${esc(n.x)}</div></div>`).join(''):'<p class="mut">Пока ничего нет.</p>'}
+<h2>Мои заявки</h2>${my.length?my.map(a=>`<div class="card" style="margin-bottom:10px">${dt(a.id)} — <span class="st ${a.st}">${S[a.st]}</span>${a.re?`<div class="mut">${esc(a.re)}</div>`:''}</div>`).join(''):'<p class="mut">Заявок нет.</p>'}
+<div class="row"><button class="btn g" onclick="out()">Выйти из аккаунта</button></div>`;
+(u.notes||[]).forEach(n=>n.r=1);save();return h},
+apply:()=>{const u=cu();if(!u)return need();const pend=D.apps.find(a=>a.email==u.email&&a.st!='no'),f=(i,l,ph)=>`<label>${l}</label><input id="${i}" placeholder="${ph||''}">`;
+if(pend)return`<div class="card"><h2 style="margin-top:0">Заявка отправлена</h2><p>Статус: <span class="st ${pend.st}">${pend.st=='ok'?'Принята — смотри сообщения в профиле':'На рассмотрении'}</span></p><button class="btn" onclick="go('profile')">В профиль</button></div>`;
+return`<h1 class="t">Заявка на сервер</h1><div class="card"><label>1. Как вы играете?</label><div class="rad"><label><input type="radio" name="pl" value="Java (ПК)" checked>Java (ПК)</label><label><input type="radio" name="pl" value="Bedrock (телефон)">Bedrock (телефон)</label></div>${f('a2','2. Ваш ник в Minecraft')}${f('a3','3. Возраст')}<label>4. Немного о вас</label><textarea id="a4"></textarea>${f('a5','5. Сколько примерно вы играете в Minecraft?','например, 3 года')}${f('a6','6. Чем хотите заняться на сервере?')}${f('a7','7. Откуда узнали о сервере?')}<div class="err" id="err"></div><div class="row"><button class="btn" onclick="sendApp()">Отправить заявку</button></div></div>`},
+admin:()=>{if(!isA(cu()))return need();return`<h1 class="t">Админка</h1><div class="tabs">${[['apps','Заявки'],['shop','Магазин'],['news','Новости'],['site','Сайт']].map(([k,t])=>`<a class="${AT==k?'on':''}" onclick="AT='${k}';render()">${t}${k=='apps'?' ('+D.apps.filter(a=>a.st=='new').length+')':''}</a>`).join('')}</div>${AD[AT]()}`}};
+const AD={apps:()=>D.apps.length?D.apps.slice().reverse().map(a=>`<div class="card" style="margin-bottom:14px"><b>${esc(a.nick)}</b> · ${esc(a.pl)} · ${esc(a.age)} лет · <span class="st ${a.st}">${{new:'Новая',ok:'Принята',no:'Отклонена'}[a.st]}</span><div class="mut">Аккаунт: ${esc(a.email)} · ${dt(a.id)}</div><p style="white-space:pre-wrap;margin:10px 0"><b>О себе:</b> ${esc(a.ab)}\n<b>Стаж:</b> ${esc(a.h)}\n<b>Цель:</b> ${esc(a.go)}\n<b>Источник:</b> ${esc(a.src)}</p>${a.st=='new'?`<textarea id="r${a.id}" placeholder="Сообщение игроку (необязательно)"></textarea><div class="row"><button class="btn sm" onclick="dec(${a.id},1)">Принять и отправить айпи</button><button class="btn bad sm" onclick="dec(${a.id},0)">Отклонить</button></div>`:`<div class="mut">${esc(a.re)}</div>`}</div>`).join(''):'<p class="mut">Заявок пока нет.</p>',
+shop:()=>D.shop.map(s=>`<div class="card" style="margin-bottom:14px"><div class="grid g2"><div><label>Название</label><input id="sn${s.id}" value="${esc(s.n)}"></div><div><label>Цена, ₽</label><input id="sp${s.id}" type="number" value="${s.p}"></div></div>${ic(s)}<div class="row"><input type="file" accept="image/*" onchange="upS(${s.id},this)" style="width:auto">${s.im?`<button class="btn g sm" onclick="rmS(${s.id})">Убрать картинку</button>`:''}</div><div class="grid g2"><div><label>Эмодзи (если нет картинки)</label><input id="si${s.id}" value="${esc(s.i)}"></div><div><label>Цвет фона 1</label><input id="sc1${s.id}" type="color" value="${esc(s.c.split(',')[0])}"></div><div><label>Цвет фона 2</label><input id="sc2${s.id}" type="color" value="${esc(s.c.split(',')[1]||s.c.split(',')[0])}"></div></div><label>Краткое описание</label><input id="ss${s.id}" value="${esc(s.s)}"><label>Полное описание</label><textarea id="sf${s.id}">${esc(s.f)}</textarea><div class="row"><button class="btn sm" onclick="svS(${s.id})">Сохранить</button><button class="btn bad sm" onclick="dS(${s.id})">Удалить</button></div></div>`).join('')+'<button class="btn" onclick="addS()">+ Новый донат</button>',
+site:()=>{const c=D.cfg,f=(k,l,t)=>`<label>${l}</label>${t?`<textarea id="c_${k}">${esc(c[k])}</textarea>`:`<input id="c_${k}" value="${esc(c[k])}">`}`;return`<div class="card">${f('name','Название сайта (слева сверху)')}${f('kick','Надпись над заголовком')}${f('title','Большой заголовок')}${f('sub','Подзаголовок',1)}${f('about','Текст «О сервере»',1)}${f('ip','Айпи сервера')}${f('don','Ссылка на донаты (https://)')}${f('c1n','Создатель 1 — имя')}${f('c1l','Создатель 1 — ссылка на YouTube')}${f('c2n','Создатель 2 — имя')}${f('c2l','Создатель 2 — ссылка на YouTube')}<label>Дополнительные админы (ники через запятую)</label><input id="c_adm" value="${esc((c.adm||[]).join(', '))}"><div class="row"><button class="btn" onclick="svC()">Сохранить сайт</button></div></div>`},
+news:()=>`<div class="card"><label>Тип</label><select id="nt"><option value="n">Новость</option><option value="u">Обновление</option><option value="e">Ивент</option></select><label>Заголовок</label><input id="ni"><label>Текст</label><textarea id="nx"></textarea><div class="row"><button class="btn" onclick="addN()">Опубликовать</button></div></div>`};
+let AM=false;
+function render(){const h=P[R]();nav();$('#app').innerHTML=h}
+function om(id){const s=D.shop.find(x=>x.id==id);if(!s)return;const o=document.createElement('div');o.className='ov';o.id='ov';o.onclick=e=>{if(e.target==o)o.remove()};o.innerHTML=`<div class="mod">${ic(s)}<h2 style="margin:0">${esc(s.n)}</h2><div class="price">${s.p} ₽</div><p style="white-space:pre-wrap">${esc(s.f)}</p><div class="row"><a class="btn" href="${DON}" target="_blank" rel="noopener">Купить за ${s.p} ₽</a><button class="btn g" onclick="$('#ov').remove()">Закрыть</button></div><p class="mut" style="font-size:14px">В сообщении к донату укажи свой ник.</p></div>`;document.body.appendChild(o)}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const er=t=>{$('#err').textContent=t};const okNick=n=>/^[A-Za-z0-9_]{3,16}$/.test(n);
+async function reg(){const e=$('#em').value.trim().toLowerCase(),n=$('#nk').value.trim(),p=$('#pw').value;
+if(!/^\S+@\S+\.\S+$/.test(e))return er('Введите корректную почту');if(!okNick(n))return er('Ник: 3–16 символов, латиница, цифры, _');if(p.length<6)return er('Пароль минимум 6 символов');
+if(D.users.some(u=>u.email==e))return er('Такая почта уже зарегистрирована');if(D.users.some(u=>u.nick.toLowerCase()==n.toLowerCase()))return er('Ник занят');
+D.users.push({email:e,nick:n,ph:await sha(p),ts:Date.now(),notes:[]});save();me=e;W('vm1s',me);go('profile');toast('Добро пожаловать, '+n+'!')}
+async function login(){const e=$('#em').value.trim().toLowerCase(),u=D.users.find(x=>x.email==e);if(!u||u.ph!=await sha($('#pw').value))return er('Неверная почта или пароль');me=e;W('vm1s',me);go('profile')}
+function out(){me=null;W('vm1s',null);go('home')}
+function chNick(){const n=$('#nn').value.trim(),u=cu();if(!okNick(n))return er('Ник: 3–16 символов, латиница, цифры, _');if(D.users.some(x=>x!==u&&x.nick.toLowerCase()==n.toLowerCase()))return er('Ник занят');u.nick=n;save();render();toast('Ник изменён')}
+function upAv(i){const f=i.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);cu().av=c.toDataURL('image/jpeg',.85);save();render();toast('Аватарка обновлена')};im.onerror=()=>toast('Не удалось открыть картинку');im.src=URL.createObjectURL(f)}
+function rmAv(){delete cu().av;save();render()}
+function sendApp(){const v=i=>$('#'+i).value.trim(),u=cu(),pl=document.querySelector('[name=pl]:checked').value;
+const x={id:Date.now(),email:u.email,pl,nick:v('a2'),age:v('a3'),ab:v('a4'),h:v('a5'),go:v('a6'),src:v('a7'),st:'new',re:''};
+if(!x.nick||!x.age||!x.ab||!x.h||!x.go||!x.src)return er('Заполните все поля');D.apps.push(x);save();render();toast('Заявка отправлена!')}
+function dec(id,ok){const a=D.apps.find(x=>x.id==id),m=$('#r'+id).value.trim(),u=D.users.find(x=>x.email==a.email);a.st=ok?'ok':'no';a.re=m;
+if(u){(u.notes=u.notes||[]).push({ts:Date.now(),r:0,x:(ok?'✅ Ваша заявка принята! Айпи сервера: '+IP:'❌ Ваша заявка отклонена.')+(m?'\n'+m:'')})}save();render();toast(ok?'Заявка принята':'Заявка отклонена')}
+function svS(id,q){const s=D.shop.find(x=>x.id==id);s.n=$('#sn'+id).value;s.p=+$('#sp'+id).value||0;s.s=$('#ss'+id).value;s.f=$('#sf'+id).value;s.i=$('#si'+id).value||'⭐';s.c=$('#sc1'+id).value+','+$('#sc2'+id).value;save();if(!q)toast('Сохранено')}
+function upS(id,i){const f=i.files[0];if(!f)return;svS(id,1);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=480;c.height=300;const r=Math.max(480/im.width,300/im.height),w=im.width*r,h=im.height*r;c.getContext('2d').drawImage(im,(480-w)/2,(300-h)/2,w,h);D.shop.find(x=>x.id==id).im=c.toDataURL('image/jpeg',.85);save();render();toast('Картинка загружена')};im.onerror=()=>toast('Не удалось открыть картинку');im.src=URL.createObjectURL(f)}
+function rmS(id){svS(id,1);delete D.shop.find(x=>x.id==id).im;save();render()}
+function svC(){const v=i=>$('#'+i).value.trim(),o={};['name','kick','title','sub','about','ip','don','c1n','c1l','c2n','c2l'].forEach(k=>o[k]=v('c_'+k));if(!/^https:\/\//.test(o.don)||!/^https:\/\//.test(o.c1l)||!/^https:\/\//.test(o.c2l))return toast('Ссылки должны начинаться с https://');if(!o.name||!o.ip)return toast('Название и айпи обязательны');o.adm=v('c_adm').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);D.cfg=o;fx();save();nav();toast('Сайт обновлён')}
+function dS(id){if(!confirm)return;D.shop=D.shop.filter(x=>x.id!=id);save();render()}
+function addS(){D.shop.push({id:Date.now(),n:'Новый донат',p:100,i:'⭐',c:'#b45309,#fbbf24',s:'Описание',f:'Полное описание'});save();render()}
+function addN(){const t=$('#ni').value.trim(),x=$('#nx').value.trim();if(!t||!x)return toast('Заполните заголовок и текст');D.news.push({id:Date.now(),t:$('#nt').value,ti:t,tx:x,ts:Date.now()});save();go('news');toast('Опубликовано')}
+function dn(id){D.news=D.news.filter(x=>x.id!=id);save();render()}
+setInterval(()=>{const s=L('vm1',null);if(s){D=s;fx()}const u=cu(),n=unread(u);if(n>last){beep();toast('🔔 Новое сообщение от администрации!')}if(n!=last){nav();if(R=='profile'&&n>last)render()}},2500);
+(()=>{const c=$('#bg'),x=c.getContext('2d');let w,h;const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};rs();addEventListener('resize',rs);const Q=[];for(let i=0;i<45;i++)Q.push({x:Math.random()*w,y:Math.random()*h,s:6+Math.random()*20,v:.15+Math.random()*.5,c:['#5dff8f','#35d0ff','#a56bff'][i%3],a:.05+Math.random()*.14});(function f(){x.clearRect(0,0,w,h);Q.forEach(p=>{p.y-=p.v;if(p.y<-30){p.y=h+30;p.x=Math.random()*w}x.globalAlpha=p.a;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(f)})()})();
+render();
+</script></body></html>
